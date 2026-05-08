@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Nutrient Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #f6f4ed;
+      --bg-2: #dceef2;
+      --card: #fffefb;
+      --ink: #182027;
+      --muted: #5a6570;
+      --accent: #0d7a73;
+      --accent-2: #f28f3b;
+      --line: #d8ddd7;
+      --good: #2e7d32;
+      --warn: #b96717;
+      --bad: #b42318;
+      --shadow: 0 12px 30px rgba(23, 38, 44, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(13, 122, 115, 0.16), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(242, 143, 59, 0.18), transparent 35%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(920px, 100%);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: rise 500ms ease-out;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(16px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(105deg, rgba(13, 122, 115, 0.09), rgba(242, 143, 59, 0.06));
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .content {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .search-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr auto;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 122, 115, 0.15);
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      min-height: 44px;
+      font-family: inherit;
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--accent), #159188);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+      box-shadow: 0 8px 16px rgba(13, 122, 115, 0.2);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status {
+      min-height: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .status.error {
+      color: var(--bad);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: none;
+      animation: fadeIn 350ms ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-family: "Fraunces", serif;
+    }
+
+    .meta {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .metric .k {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metric .v {
+      margin-top: 5px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .health-flags {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flag {
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .flag.good {
+      background: rgba(46, 125, 50, 0.1);
+      color: var(--good);
+      border-color: rgba(46, 125, 50, 0.25);
+    }
+
+    .flag.warn {
+      background: rgba(185, 103, 23, 0.12);
+      color: var(--warn);
+      border-color: rgba(185, 103, 23, 0.25);
+    }
+
+    .flag.bad {
+      background: rgba(180, 35, 24, 0.11);
+      color: var(--bad);
+      border-color: rgba(180, 35, 24, 0.25);
+    }
+
+    @media (max-width: 760px) {
+      .row,
+      .row-3,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <h1>Nutrient Snapshot</h1>
+      <p>Search any food by name to see its nutrient highlights.</p>
+    </section>
+
+    <section class="content">
+      <form class="search-panel" id="nutrientForm">
+        <div class="row-3">
+          <div>
+            <label for="foodName">Food Name</label>
+            <input id="foodName" name="foodName" placeholder="e.g. apple, banana, chicken breast" required autocomplete="off" />
+          </div>
+          <div>
+            <label for="preset">Example</label>
+            <input id="preset" value="Applesauce, flavored" disabled />
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button type="submit">Search</button>
+          </div>
+        </div>
+
+        <div class="hint">Type any food name — uppercase or lowercase — and we'll find the nutrient facts.</div>
+      </form>
+
+      <div class="status" id="status"></div>
+
+      <article class="card" id="resultCard">
+        <h2 id="foodName">-</h2>
+        <div class="meta" id="foodMeta"></div>
+
+        <div class="grid">
+          <div class="metric">
+            <div class="k">Calories</div>
+            <div class="v" id="mCalories">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">Protein</div>
+            <div class="v" id="mProtein">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">Total Fat</div>
+            <div class="v" id="mFat">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">Total Sugars</div>
+            <div class="v" id="mSugar">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">Fiber</div>
+            <div class="v" id="mFiber">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">Sodium</div>
+            <div class="v" id="mSodium">-</div>
+          </div>
+        </div>
+
+        <div class="health-flags" id="healthFlags"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const BASE_URL = "http://127.0.0.1:8000";
+    const API_KEY = "DEMO_KEY";
+
+    const form = document.getElementById("nutrientForm");
+    const statusEl = document.getElementById("status");
+    const cardEl = document.getElementById("resultCard");
+
+    const nameEl = document.getElementById("foodName");
+    const metaEl = document.getElementById("foodMeta");
+    const caloriesEl = document.getElementById("mCalories");
+    const proteinEl = document.getElementById("mProtein");
+    const fatEl = document.getElementById("mFat");
+    const sugarEl = document.getElementById("mSugar");
+    const fiberEl = document.getElementById("mFiber");
+    const sodiumEl = document.getElementById("mSodium");
+    const flagsEl = document.getElementById("healthFlags");
+
+    function getNutrientAmount(foodNutrients, nutrientName) {
+      const match = foodNutrients.find((item) => item?.nutrient?.name === nutrientName);
+      return match && typeof match.amount === "number" ? match.amount : null;
+    }
+
+    function formatAmount(value, unit) {
+      if (value === null || value === undefined) return "N/A";
+      return `${value.toFixed(2)} ${unit}`;
+    }
+
+    function setStatus(message, isError = false) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle("error", isError);
+    }
+
+    function renderFlags({ sugar, fiber, sodium, protein }) {
+      const flags = [];
+
+      if (sugar !== null && sugar >= 10) {
+        flags.push({ label: "Higher sugar", kind: "warn" });
+      } else if (sugar !== null) {
+        flags.push({ label: "Lower sugar", kind: "good" });
+      }
+
+      if (fiber !== null && fiber >= 3) {
+        flags.push({ label: "Good fiber", kind: "good" });
+      } else if (fiber !== null) {
+        flags.push({ label: "Low fiber", kind: "warn" });
+      }
+
+      if (sodium !== null && sodium <= 140) {
+        flags.push({ label: "Low sodium", kind: "good" });
+      } else if (sodium !== null) {
+        flags.push({ label: "Higher sodium", kind: "bad" });
+      }
+
+      if (protein !== null && protein >= 5) {
+        flags.push({ label: "Protein source", kind: "good" });
+      }
+
+      flagsEl.innerHTML = "";
+      flags.forEach((flag) => {
+        const span = document.createElement("span");
+        span.className = `flag ${flag.kind}`;
+        span.textContent = flag.label;
+        flagsEl.appendChild(span);
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const query = form.foodName.value.trim();
+
+      if (!query) {
+        setStatus("Please enter a food name.", true);
+        cardEl.style.display = "none";
+        return;
+      }
+
+      setStatus("Searching for food...");
+      cardEl.style.display = "none";
+
+      try {
+        // Step 1: search by name to get the top matching FDC ID
+        const searchUrl = `${BASE_URL}/foods/search?query=${encodeURIComponent(query)}&page_size=1&api_key=${encodeURIComponent(API_KEY)}`;
+        const searchRes = await fetch(searchUrl);
+        const searchData = await searchRes.json();
+
+        if (!searchRes.ok) throw new Error(searchData?.detail || "Search failed.");
+
+        const foods = searchData.foods || [];
+        if (foods.length === 0) {
+          setStatus(`No results found for "${query}". Try a different name.`, true);
+          return;
+        }
+
+        const fdcId = foods[0].fdcId;
+        setStatus("Found food — loading nutrients...");
+
+        // Step 2: fetch nutrients for the top result
+        const nutrientUrl = `${BASE_URL}/foods/${encodeURIComponent(fdcId)}/nutrients?api_key=${encodeURIComponent(API_KEY)}`;
+        const nutrientRes = await fetch(nutrientUrl);
+        const data = await nutrientRes.json();
+
+        if (!nutrientRes.ok) throw new Error(data?.detail || "Failed to fetch nutrient data.");
+
+        const nutrients = data.foodNutrients || [];
+
+        const calories = getNutrientAmount(nutrients, "Energy");
+        const protein = getNutrientAmount(nutrients, "Protein");
+        const fat = getNutrientAmount(nutrients, "Total lipid (fat)");
+        const sugar = getNutrientAmount(nutrients, "Total Sugars");
+        const fiber = getNutrientAmount(nutrients, "Fiber, total dietary");
+        const sodium = getNutrientAmount(nutrients, "Sodium, Na");
+
+        nameEl.textContent = data.description || foods[0].description || "Food";
+        metaEl.textContent = `FDC ID: ${data.fdcId || fdcId}`;
+
+        caloriesEl.textContent = formatAmount(calories, "kcal");
+        proteinEl.textContent = formatAmount(protein, "g");
+        fatEl.textContent = formatAmount(fat, "g");
+        sugarEl.textContent = formatAmount(sugar, "g");
+        fiberEl.textContent = formatAmount(fiber, "g");
+        sodiumEl.textContent = formatAmount(sodium, "mg");
+
+        renderFlags({ sugar, fiber, sodium, protein });
+
+        cardEl.style.display = "block";
+        setStatus("Nutrient highlight loaded.");
+      } catch (error) {
+        cardEl.style.display = "none";
+        setStatus(error.message || "Something went wrong.", true);
+      }
+    });
+  </script>
+</body>
+</html>

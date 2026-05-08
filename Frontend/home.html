@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USDA Food App Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-a: #eef6f2;
+      --bg-b: #fef7ea;
+      --ink: #1a2230;
+      --muted: #5b6674;
+      --accent: #0d7a73;
+      --accent-2: #ef7c2f;
+      --card: #ffffff;
+      --line: #d5deda;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(13, 122, 115, 0.16), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(239, 124, 47, 0.16), transparent 35%),
+        linear-gradient(140deg, var(--bg-a), var(--bg-b));
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(14, 30, 36, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      transition: transform 120ms ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), #159188);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(13, 122, 115, 0.2);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>USDA Food Nutrient App</h1>
+    <p>Use the nutrient lookup page to enter a USDA FDC food ID and view the nutrient highlight card from your backend endpoint.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/frontend/index.html">Open Nutrient Lookup</a>
+      <a class="btn btn-secondary" href="/docs">Open API Docs</a>
+    </div>
+
+    <div class="note">Open Nutrient Lookup.</div>
+  </main>
+</body>
+</html>
